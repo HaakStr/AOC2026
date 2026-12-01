@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AoC puzzle inputs (not to be shared)
+inputs/*
+!inputs/.gitkeep

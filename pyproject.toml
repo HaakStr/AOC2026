@@ -1,0 +1,21 @@
+[project]
+name = "aoc2026"
+version = "0.1.0"
+description = "Advent of Code 2026 solutions"
+readme = "README.md"
+
+requires-python = ">=3.15.2"
+dependencies = []
+
+[project.scripts]
+aoc2026 = "aoc2026:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=0.0.115",
+]
