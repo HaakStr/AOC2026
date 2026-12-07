@@ -1,4 +1,5 @@
 from collections import deque
+from collections.abc import Callable
 from math import isqrt
 
 Graph = dict[str, set[str]]
@@ -59,7 +60,11 @@ def orient(
     coordinates: dict[str, complex], anchors: dict[str, complex]
 ) -> dict[str, complex]:
 
-    for flip in (lambda g: g, complex.conjugate):
+    flips: tuple[Callable[[complex], complex], ...] = (
+        lambda g: g,
+        lambda g: g.conjugate(),
+    )
+    for flip in flips:
         flipped = {node: flip(g) for node, g in coordinates.items()}
         if placed := fit_to_anchors(flipped, anchors):
             return placed
